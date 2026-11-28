@@ -219,6 +219,14 @@ Then, there are certain settings and commands we recommend doing:
    sudo ./install.sh
    ```
 
+### MediaTek MT7921 Wi-Fi
+
+If `lspci -nn` lists MediaTek `[14c3:7961]`, the internal Wi-Fi adapter uses
+the Linux `mt7921e` driver. On affected PS5 consoles, loading that driver
+with an unpatched kernel can power off the console. Use a Linux kernel
+that includes the [PS5-specific MT7921 power-management fix](https://github.com/ps5-linux/ps5-linux-patches/pull/89).
+Keep wired Ethernet available while testing a new kernel.
+
 ## M.2 installation
 
 You can use a M.2 SSD exclusively for Linux (which means you cannot use it for PS5 game storage).
